@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The Examined Mind — Philosophical consultation for individuals and organisations.">
+<title>The Examined Mind — Yashvin Gopaul & Hans Rasmussen</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f4f1ec;
+  --bg2:#ece8e0;
+  --surface:#faf8f4;
+  --ink:#121010;
+  --ink2:#1d1b17;
+  --muted:#68635d;
+  --faint:#a09b93;
+  --border:#d3cdc4;
+  --accent:#1b3828;
+  --accent-lt:#254d38;
+  --fire:#b35520;
+  --serif:'Cormorant Garamond',serif;
+  --sans:'DM Sans',sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+
+*,*::before,*::after{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:80px;
+}
+
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-weight:300;
+  line-height:1.75;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at top left, rgba(27,56,40,.025), transparent 35%),
+    radial-gradient(circle at bottom right, rgba(179,85,32,.03), transparent 35%);
+  pointer-events:none;
+  z-index:-1;
+}
+
+::selection{
+  background:rgba(27,56,40,.14);
+}
+
+img{display:block;max-width:100%;}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+
+.reveal{
+  opacity:0;
+  transform:translateY(22px);
+  transition:all .8s var(--ease);
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:1000;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1rem clamp(1.5rem,4vw,4rem);
+  background:rgba(244,241,236,.92);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-mark-main{
+  font-family:var(--serif);
+  font-style:italic;
+  color:var(--accent);
+  font-size:1.15rem;
+}
+
+.nav-links{
+  display:flex;
+  gap:1.6rem;
+  list-style:none;
+  align-items:center;
+}
+
+.nav-links a{
+  font-size:.65rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+  transition:color .25s;
+}
+
+.nav-links a:hover{
+  color:var(--ink);
+}
+
+.nav-cta{
+  background:var(--accent);
+  color:#fff !important;
+  padding:.5rem 1rem;
+  border-radius:2px;
+}
+
+.nav-toggle{
+  display:none;
+  background:none;
+  border:none;
+  font-size:1.6rem;
+}
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:flex-end;
+  padding:0 clamp(1.5rem,4vw,4rem) 7rem;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid var(--border);
+}
+
+.hero-bg-word{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-52%);
+  font-family:var(--serif);
+  font-size:clamp(12rem,26vw,24rem);
+  font-style:italic;
+  color:rgba(27,56,40,.045);
+  pointer-events:none;
+  user-select:none;
+}
+
+.hero-content{
+  max-width:820px;
+  position:relative;
+  z-index:2;
+}
+
+.sec-eye{
+  font-size:.58rem;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--faint);
+  display:flex;
+  align-items:center;
+  gap:.7rem;
+  margin-bottom:1rem;
+}
+
+.sec-eye::before{
+  content:'';
+  width:20px;
+  height:1px;
+  background:currentColor;
+}
+
+.hero h1{
+  font-family:var(--serif);
+  font-size:clamp(2.7rem,6vw,5.3rem);
+  line-height:1.04;
+  font-weight:300;
+  letter-spacing:-.03em;
+  margin-bottom:1.7rem;
+}
+
+.hero h1 em{
+  color:var(--accent);
+  font-style:italic;
+}
+
+.hero-main-copy{
+  max-width:36ch;
+  font-size:1.12rem;
+  color:var(--ink2);
+}
+
+.hero-subtle{
+  margin-top:1.2rem;
+  font-family:var(--serif);
+  font-style:italic;
+  color:var(--ink2);
+  opacity:.78;
+  max-width:36ch;
+  font-size:1.08rem;
+}
+
+.hero-actions{
+  display:flex;
+  gap:1rem;
+  flex-wrap:wrap;
+  margin-top:2.7rem;
+}
+
+.btn{
+  display:inline-block;
+  padding:.9rem 1.8rem;
+  font-size:.66rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  transition:all .25s;
+}
+
+.btn-fill{
+  background:var(--accent);
+  color:#fff;
+}
+
+.btn-fill:hover{
+  background:var(--accent-lt);
+  transform:translateY(-1px);
+}
+
+.btn-stroke{
+  border:1px solid var(--accent);
+  color:var(--accent);
+}
+
+.btn-stroke:hover{
+  background:var(--accent);
+  color:#fff;
+}
+
+.services-glance{
+  padding:6rem clamp(1.5rem,4vw,4rem);
+  background:var(--bg2);
+  border-bottom:1px solid var(--border);
+  text-align:center;
+}
+
+.services-glance h2,
+.encounter h2,
+.what-we-do h2,
+.enquire h2{
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:clamp(2rem,4vw,3.2rem);
+  line-height:1.12;
+}
+
+.services-glance h2 em,
+.what-we-do h2 em{
+  color:var(--accent);
+  font-style:italic;
+}
+
+.glance-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:2rem;
+  max-width:1100px;
+  margin:3rem auto 0;
+}
+
+.glance-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:2.5rem;
+  text-align:left;
+  transition:all .35s var(--ease);
+}
+
+.glance-card:hover{
+  transform:translateY(-6px);
+  border-color:#bdb6ac;
+}
+
+.what-we-do{
+  background:var(--ink2);
+  color:#fff;
+  padding:6rem clamp(1.5rem,4vw,4rem);
+}
+
+.what-grid{
+  margin-top:3rem;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:2.5rem;
+}
+
+.what-grid p{
+  color:rgba(255,255,255,.76);
+}
+
+.encounter{
+  padding:6rem clamp(1.5rem,4vw,4rem);
+}
+
+.philosophical-mirror{
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:4rem 2.5rem;
+  border-radius:4px;
+  position:relative;
+  overflow:hidden;
+}
+
+.mirror-intro{
+  color:var(--muted);
+  margin:1.5rem auto 2rem;
+  max-width:36ch;
+}
+
+.interactive-input{
+  width:100%;
+  max-width:720px;
+  margin:0 auto;
+  display:block;
+  padding:1.15rem;
+  border:1px solid var(--border);
+  background:transparent;
+  font-size:1rem;
+}
+
+.interactive-btn{
+  margin-top:1.5rem;
+  background:var(--accent);
+  color:#fff;
+  border:none;
+  padding:.9rem 2rem;
+  font-size:.66rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+
+.mirror-sequence{
+  margin-top:3rem;
+  min-height:220px;
+}
+
+.mirror-question{
+  font-family:var(--serif);
+  font-size:1.6rem;
+  line-height:1.45;
+  max-width:30ch;
+  margin:0 auto 2rem;
+  opacity:0;
+  transform:translateY(10px);
+  animation:mirrorFade .9s forwards;
+}
+
+.mirror-options{
+  display:flex;
+  flex-direction:column;
+  gap:.9rem;
+  max-width:560px;
+  margin:0 auto;
+}
+
+.mirror-option{
+  border:1px solid var(--border);
+  background:transparent;
+  padding:1rem 1.2rem;
+  color:var(--muted);
+  transition:all .35s var(--ease);
+  text-align:left;
+}
+
+.mirror-option:hover{
+  background:rgba(27,56,40,.03);
+  border-color:var(--accent);
+  color:var(--ink);
+}
+
+@keyframes mirrorFade{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.whisper{
+  position:fixed;
+  pointer-events:none;
+  z-index:40;
+  font-family:var(--serif);
+  font-style:italic;
+  color:rgba(27,56,40,.16);
+  animation:floatWhisper 8s linear forwards;
+}
+
+@keyframes floatWhisper{
+  0%{
+    opacity:0;
+    transform:translateY(18px);
+  }
+
+  10%{
+    opacity:1;
+  }
+
+  85%{
+    opacity:.85;
+  }
+
+  100%{
+    opacity:0;
+    transform:translateY(-42px);
+  }
+}
+
+.enquire{
+  padding:6rem clamp(1.5rem,4vw,4rem);
+  background:var(--bg2);
+}
+
+.engagement-box{
+  margin:3rem 0 4rem;
+  border-top:1px solid var(--border);
+  padding-top:2rem;
+  max-width:720px;
+}
+
+input,
+textarea{
+  width:100%;
+  padding:1rem;
+  margin-bottom:1rem;
+  border:1px solid var(--border);
+  background:#fff;
+}
+
+footer{
+  padding:2.5rem;
+  text-align:center;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:.82rem;
+}
+
+@media(max-width:860px){
+
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    background:rgba(244,241,236,.98);
+    flex-direction:column;
+    padding:2rem;
+  }
+
+  .nav-links.open{
+    display:flex;
+  }
+
+  .nav-toggle{
+    display:block;
+  }
+
+  .hero{
+    padding-bottom:5rem;
+  }
+
+  .hero-actions{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .philosophical-mirror{
+    padding:3rem 1.5rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top" class="nav-mark-main">The Examined Mind</a>
+
+  <button class="nav-toggle" id="navToggle">☰</button>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#encounter">Encounter</a></li>
+    <li><a href="#what">Approach</a></li>
+    <li><a href="#enquire" class="nav-cta">Begin</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg-word">Examined</div>
+
+  <div class="hero-content reveal visible">
+
+    <div class="sec-eye" style="color:var(--fire);">
+      Philosophical Practice • Mauritius & Denmark
+    </div>
+
+    <h1>
+      We examine the thinking<br>
+      <em>that governs your decisions.</em>
+    </h1>
+
+    <p class="hero-main-copy">
+      Most people do not suffer from lack of intelligence.
+      They suffer from inherited assumptions they have never truly examined.
+    </p>
+
+    <p class="hero-subtle">
+      Some decisions are made long before we believe we are making them.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#encounter" class="btn btn-fill">Enter the Encounter</a>
+      <a href="#services" class="btn btn-stroke">View Services</a>
+    </div>
+
+  </div>
+</header>
+
+<section class="services-glance" id="services">
+
+  <div class="sec-eye" style="justify-content:center;">
+    Philosophical Practice
+  </div>
+
+  <h2>
+    Structured reflection for individuals,<br>
+    teams, and institutions.
+  </h2>
+
+  <p style="max-width:620px;margin:1.5rem auto 0;color:var(--muted);">
+    We work through dialogue, conceptual examination, reflective pressure, and rigorous questioning.
+  </p>
+
+  <div class="glance-grid">
+
+    <div class="glance-card reveal">
+      <div class="sec-eye">Individuals</div>
+
+      <h3 style="font-size:1.5rem;margin:1rem 0;">
+        Philosophical Consultation
+      </h3>
+
+      <p style="color:var(--muted);margin-bottom:1.8rem;">
+        Private sessions focused on examining assumptions, recurring patterns of thought, identity structures, decision-making, and forms of certainty.
+      </p>
+
+      <a href="#enquire" class="btn btn-fill">Request Conversation</a>
+    </div>
+
+    <div class="glance-card reveal">
+      <div class="sec-eye">Institutions</div>
+
+      <h3 style="font-size:1.5rem;margin:1rem 0;">
+        Organisational Examination
+      </h3>
+
+      <p style="color:var(--muted);margin-bottom:1.8rem;">
+        Reflective work for leadership teams, institutions, and organisations seeking conceptual clarity beneath recurring strategic or cultural difficulties.
+      </p>
+
+      <a href="#enquire" class="btn btn-fill">Discuss Engagement</a>
+    </div>
+
+  </div>
+
+  <p style="margin-top:3rem;font-size:1rem;color:var(--muted);max-width:52ch;margin-inline:auto;line-height:1.9;">
+    Most strategic errors, recurring conflicts, and private forms of suffering are sustained not by stupidity, but by unexamined certainty.
+  </p>
+
+</section>
+
+<section class="encounter" id="encounter">
+
+  <div class="philosophical-mirror reveal visible">
+
+    <div class="sec-eye">
+      A Brief Encounter
+    </div>
+
+    <h2>
+      Before explaining your situation,<br>
+      what have you already assumed about it?
+    </h2>
+
+    <p class="mirror-intro">
+      Write a belief, frustration, certainty, recurring thought, or decision.
+    </p>
+
+    <input
+      type="text"
+      id="mirrorInput"
+      class="interactive-input"
+      placeholder="Example: I need to fix this situation"
+    >
+
+    <div style="text-align:center;">
+      <button onclick="beginMirror()" class="interactive-btn">
+        Continue
+      </button>
+    </div>
+
+    <div id="mirrorSequence" class="mirror-sequence"></div>
+
+  </div>
+</section>
+
+<section class="what-we-do" id="what">
+
+  <div class="sec-eye" style="color:rgba(255,255,255,.45);">
+    What Happens Here
+  </div>
+
+  <h2>
+    Philosophy not as theory,<br>
+    but as examination.
+  </h2>
+
+  <div class="what-grid">
+
+    <div>
+      <h3 style="margin-bottom:1rem;">
+        We slow down certainty.
+      </h3>
+
+      <p>
+        Many decisions arrive already wrapped in hidden assumptions.
+        We examine the thinking before the conclusion.
+      </p>
+    </div>
+
+    <div>
+      <h3 style="margin-bottom:1rem;">
+        We examine inherited logic.
+      </h3>
+
+      <p>
+        Ideas about success, failure, leadership, responsibility, identity, and meaning are often borrowed long before they are questioned.
+      </p>
+    </div>
+
+    <div>
+      <h3 style="margin-bottom:1rem;">
+        Clarity changes action.
+      </h3>
+
+      <p>
+        Once a hidden assumption becomes visible, entire patterns of decision-making can shift.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="enquire" id="enquire">
+
+  <div class="sec-eye">
+    Begin Here
+  </div>
+
+  <h2>
+    A preliminary philosophical conversation.
+  </h2>
+
+  <p style="max-width:560px;margin-top:1.5rem;color:var(--muted);">
+    An initial dialogue allows us to determine whether this form of reflective work is appropriate for your situation.
+  </p>
+
+  <div class="engagement-box">
+
+    <div class="sec-eye">
+      Engagement Structure
+    </div>
+
+    <p style="font-size:1rem;color:var(--muted);line-height:1.9;max-width:54ch;">
+      Individual philosophical consultations typically begin at £350 per session.
+      Organisational engagements are structured according to scope, duration, and institutional complexity.
+    </p>
+
+    <p style="margin-top:1.5rem;font-style:italic;color:var(--ink2);opacity:.78;">
+      A preliminary conversation allows us to determine whether this form of work is appropriate for your situation.
+    </p>
+
+  </div>
+
+  <form name="contact" method="POST" data-netlify="true">
+
+    <input type="hidden" name="form-name" value="contact">
+
+    <input type="text" name="name" placeholder="Name" required>
+
+    <input type="email" name="email" placeholder="Email" required>
+
+    <textarea name="message" rows="6" placeholder="What situation, question, or difficulty brings you here?"></textarea>
+
+    <button type="submit" class="btn btn-fill">
+      Begin Conversation
+    </button>
+
+  </form>
+</section>
+
+<footer>
+  © 2026 The Examined Mind • Yashvin Gopaul & Hans Rasmussen
+</footer>
+
+<script>
+
+/* Navigation */
+
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+
+navToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+});
+
+/* Reveal */
+
+document.querySelectorAll('.reveal').forEach(el => {
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+      }
+    });
+  }, {threshold:.15});
+
+  observer.observe(el);
+});
+
+/* Mirror */
+
+const mirrorStages = [
+  {
+    question: input => `What becomes threatened if "${input}" is not true?`,
+    options:[
+      'My sense of direction',
+      'How I understand myself',
+      'My stability',
+      'Something I cannot yet name'
+    ]
+  },
+
+  {
+    question: () => 'When did this begin to feel unquestionably true?',
+    options:[
+      'It was always obvious to me',
+      'I inherited it gradually',
+      'Certain experiences reinforced it',
+      'I am not sure anymore'
+    ]
+  },
+
+  {
+    question: () => 'Who would you become without this assumption?',
+    options:[
+      'Less certain',
+      'Possibly freer',
+      'More exposed',
+      'I genuinely do not know'
+    ]
+  },
+
+  {
+    question: () => 'Notice how quickly the mind tries to restore certainty.',
+    options:[
+      'Continue'
+    ]
+  },
+
+  {
+    question: () => 'Most people do not examine their thinking until reality interrupts it.',
+    options:[
+      'Begin a real philosophical conversation'
+    ],
+    final:true
+  }
+];
+
+let mirrorIndex = 0;
+let mirrorInputValue = '';
+
+function beginMirror(){
+
+  const input = document.getElementById('mirrorInput').value.trim();
+
+  if(!input){
+    alert('Enter something to examine.');
+    return;
+  }
+
+  mirrorInputValue = input;
+  mirrorIndex = 0;
+
+  renderMirrorStage();
+}
+
+function renderMirrorStage(){
+
+  const stage = mirrorStages[mirrorIndex];
+  const container = document.getElementById('mirrorSequence');
+
+  container.innerHTML = `
+
+    <div class="mirror-question">
+      ${stage.question(mirrorInputValue)}
+    </div>
+
+    <div class="mirror-options">
+      ${stage.options.map(option => `
+        <button class="mirror-option">
+          ${option}
+        </button>
+      `).join('')}
+    </div>
+  `;
+
+  document.querySelectorAll('.mirror-option').forEach(btn => {
+
+    btn.addEventListener('click', () => {
+
+      if(stage.final){
+        window.location.href = '#enquire';
+        return;
+      }
+
+      mirrorIndex++;
+      renderMirrorStage();
+    });
+  });
+}
+
+/* Floating inactivity whispers */
+
+const whispers = [
+  'What remains unquestioned here?',
+  'Who taught you this counts as success?',
+  'When did this become obvious?',
+  'Would you think this alone?',
+  'What have you stopped questioning?',
+  'Which certainty here protects you?'
+];
+
+let inactivityTimer;
+
+function resetInactivityTimer(){
+
+  clearTimeout(inactivityTimer);
+  inactivityTimer = setTimeout(showWhisper, 8000);
+}
+
+function showWhisper(){
+
+  const whisper = document.createElement('div');
+
+  whisper.className = 'whisper';
+  whisper.textContent = whispers[Math.floor(Math.random() * whispers.length)];
+
+  whisper.style.left = Math.random() * 70 + 10 + '%';
+  whisper.style.top = Math.random() * 60 + 20 + '%';
+  whisper.style.fontSize = (Math.random() * .7 + 1) + 'rem';
+
+  document.body.appendChild(whisper);
+
+  setTimeout(() => {
+    whisper.remove();
+  }, 8000);
+}
+
+['mousemove','keydown','scroll','touchstart'].forEach(evt => {
+  window.addEventListener(evt, resetInactivityTimer);
+});
+
+resetInactivityTimer();
+
+</script>
+
+</body>
+</html>
